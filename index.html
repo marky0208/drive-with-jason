@@ -58,6 +58,8 @@ input[type=text]{flex:1;min-width:0;padding:12px;border:1px solid var(--bd);bord
 .llp{flex:none;min-height:32px;padding:0 10px;border:1px solid var(--bd);border-radius:8px;background:transparent;color:var(--wt);font-size:14px;font-weight:700;cursor:pointer}
 .llp.on{background:var(--gbg);border-color:var(--g);color:var(--g)}
 .llr .btn{flex:none;background:none;border:0;min-height:32px;padding:0 6px;color:var(--wt);font-size:13px;font-weight:700;text-decoration:underline}
+.thp{flex:none;margin-left:auto;margin-right:6px;height:20px;padding:0 8px;box-sizing:border-box;border-radius:10px;background:#2e7d32;color:#fff;font:700 12px/20px system-ui,-apple-system,sans-serif}
+.thp+.owe{margin-left:0}
 .owe{flex:none;min-width:20px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:10px;background:var(--nt);color:#fff;font:700 14px/20px system-ui,-apple-system,sans-serif;text-align:center}
 .bar{height:8px;border-radius:4px;background:var(--n);overflow:hidden;margin-top:8px}
 .mres{position:sticky;top:6px;z-index:5;border:2px solid;border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:14px}
@@ -249,7 +251,7 @@ return '<div><button class="btn ghost" id="db" style="width:100%" aria-expanded=
 function oweOn(){return document.documentElement.getAttribute("data-owe")!=="off"}
 function oweLabel(){return"Payment Icons: "+(oweOn()?"On":"Off")}
 function llFmt(v){var m=/^(\d{4})-(\d\d)-(\d\d)/.exec(v||"");if(!m)return"";var d=new Date(+m[1],+m[2]-1,+m[3]),o={weekday:"short",day:"numeric",month:"short"};if(d.getFullYear()!==new Date().getFullYear())o.year="numeric";return d.toLocaleDateString("en-GB",o).replace(",","")}
-function pb(p){var c=cnt(p);return'<button class="pupil" data-id="'+p.id+'" data-nm="'+esc(String(p.name).toLowerCase())+'"><div class="top"><b>'+esc(p.name)+'</b>'+(owes(p)?'<span class="owe" role="img" aria-label="Payment outstanding">£!</span>':'')+'</div>'+(p.ll?'<div class="ll">Last lesson: '+esc(llFmt(p.ll))+'</div>':'')+'<div class="bar">'+barIn(c)+'</div></button>'}
+function pb(p){var c=cnt(p);return'<button class="pupil" data-id="'+p.id+'" data-nm="'+esc(String(p.name).toLowerCase())+'"><div class="top"><b>'+esc(p.name)+'</b>'+(p.ttp?'<span class="thp" role="img" aria-label="Theory test passed">Theory &#10003;</span>':'')+(owes(p)?'<span class="owe" role="img" aria-label="Payment outstanding">£!</span>':'')+'</div>'+(p.ll?'<div class="ll">Last lesson: '+esc(llFmt(p.ll))+'</div>':'')+'<div class="bar">'+barIn(c)+'</div></button>'}
 function instructions(){var h=mhead()+'<h1>Instructions</h1><p class="mu" style="margin:0 0 12px">Tap a heading to open it.</p><div class="ins">'+`
 <details open><summary>Backups, and using the app on another device</summary><div class="ib">
 <p><b>What a backup holds.</b> All your pupils, their skills and notes, test dates, lessons, payments and lesson prices. It does not hold display settings (Dark Mode, the on/off buttons) or your Restore Point, which belong to each device.</p>
