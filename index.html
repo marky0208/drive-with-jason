@@ -188,7 +188,7 @@ function lcLabel(){return"Pupil List: "+(lcOn()?"Two Columns":"One Column")}
 function lcHtml(){return'<div class="thm"><button class="btn ghost" id="lcb" style="font-weight:700">'+lcLabel()+'</button></div>'}
 function wireLC(){var b=$("#lcb");if(!b)return;b.onclick=function(){var on=lcOn();if(on)document.documentElement.setAttribute("data-lcols","1");else document.documentElement.removeAttribute("data-lcols");try{localStorage.setItem("dwj-lcols",on?"1":"2")}catch(e){}this.textContent=lcLabel()}}
 function pxOn(){return document.documentElement.getAttribute("data-pbx")!=="off"}
-function pxLabel(){return"Card Payments: "+(pxOn()?"On":"Off")}
+function pxLabel(){return"Payment Status Badges: "+(pxOn()?"On":"Off")}
 function pxHtml(){return'<div class="thm"><button class="btn ghost" id="pxb" style="font-weight:700">'+pxLabel()+'</button></div>'}
 function wirePX(){var b=$("#pxb");if(!b)return;b.onclick=function(){var on=pxOn();if(on)document.documentElement.setAttribute("data-pbx","off");else document.documentElement.removeAttribute("data-pbx");try{localStorage.setItem("dwj-pbx",on?"off":"on")}catch(e){}this.textContent=pxLabel()}}
 function colsHtml(){return'<div class="thm"><button class="btn ghost" id="clb" style="font-weight:700">'+colsLabel()+'</button></div>'}
@@ -336,7 +336,7 @@ function instructions(){var h=mhead()+'<h1>Instructions</h1><p class="mu" style=
 
 <details><summary>View Options and tips</summary><div class="ib">
 <p>Main Admin, then <b>View Options</b>. Tap a button to switch it.</p>
-<ul><li><b>Last Lesson Dates</b>: shows or hides the last lesson lines on the main page and the Last lesson row on cards.</li><li><b>Card Payments</b>: shows or hides the Payments box in Pupil Admin and the £✓ button on each card. Your payment records are kept either way, and Payments Due and Detailed Payments History still work.</li><li><b>Pupil List</b>: two columns (the default) or one column for the main list.</li><li><b>Checklist</b>: two columns or one column for the skills checklist.</li><li><b>Hotspots</b>: one column (the default) or two for the Test Routes and Hotspots list on cards.</li><li><b>Dark Mode / Light Mode</b>: switches the colours.</li></ul>
+<ul><li><b>Last Lesson Dates</b>: shows or hides the last lesson lines on the main page and the Last lesson row on cards.</li><li><b>Payment Status Badges</b>: shows or hides the Payments box in Pupil Admin and the £✓ button on each card. Your payment records are kept either way, and Payments Due and Detailed Payments History still work.</li><li><b>Pupil List</b>: two columns (the default) or one column for the main list.</li><li><b>Checklist</b>: two columns or one column for the skills checklist.</li><li><b>Hotspots</b>: one column (the default) or two for the Test Routes and Hotspots list on cards.</li><li><b>Dark Mode / Light Mode</b>: switches the colours.</li></ul>
 <p>The column options only take effect on wide screens, such as a landscape iPad. Phones and portrait screens always show one column. These settings are kept on each device and are not part of backups.</p>
 <p><b>Updates.</b> When the app is updated, close it completely and open it again. It may need reopening a couple of times. Tapping the logo also reloads it.</p>
 <p><b>Your data.</b> It is only on this device. Clearing Safari’s website data or deleting the Home Screen app erases it, so keep backing up.</p>
