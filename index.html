@@ -470,7 +470,8 @@ function icDone(p){return PRE.every(function(k){return p.pre[k]})}
 function icTop(p){if(icDone(p))return"";var h='<div id="ict" style="margin:14px 0 0;padding:12px;border:1px solid var(--abd);border-radius:12px;background:var(--abg)"><b style="color:var(--atx)">Initial Checks</b><div class="pre" style="margin:8px 0 0;grid-template-columns:1fr">';
 PRE.forEach(function(k){var o=p.pre[k];h+='<button class="ck'+(o?" on":"")+'" data-tp="'+k+'" aria-pressed="'+!!o+'"><span class="box">&#10003;</span><span class="lb b">'+PRL[k]+'</span></button>'});
 return h+'</div></div>'}
-function icTick(p){return icDone(p)?' <span class="icd" role="img" aria-label="Initial checks complete">&#10003; Initial Checks</span>':''}
+function bdgs(p){return(icDone(p)?' <span class="icd" role="img" aria-label="Initial checks complete">&#10003; Initial Checks</span>':'')+(p.ttp?' <span class="icd" role="img" aria-label="Theory test passed">&#10003; Theory</span>':'')}
+function icTick(p){return'<span id="bdg">'+bdgs(p)+'</span>'}
 function detail(){
 mig();
 var p=cur();if(!p){home();return}
@@ -497,7 +498,7 @@ $("#icb").onclick=function(){var w=$("#icw");w.hidden=!w.hidden;icOpen=!w.hidden
 $("#pab").onclick=function(){var w=$("#paw");w.hidden=!w.hidden;paOpen=!w.hidden;this.setAttribute("aria-expanded",paOpen)};
 function vbad(tv,dv){return tv&&dv&&String(tv).slice(0,10)>=String(dv).slice(0,10)}
 function vmsg(t){var m=$("#vm");if(!m)return;m.textContent=t||"";m.hidden=!t}
-$("#ttp").onclick=function(){p.ttp=!p.ttp;this.classList.toggle("on",!!p.ttp);this.setAttribute("aria-pressed",!!p.ttp);save();tstat(p)};
+$("#ttp").onclick=function(){p.ttp=!p.ttp;this.classList.toggle("on",!!p.ttp);this.setAttribute("aria-pressed",!!p.ttp);save();tstat(p);$("#bdg").innerHTML=bdgs(p)};
 $("#tc").onchange=function(){if(vbad(this.value,p.tdv)){this.value=p.ttv||"";vmsg("The theory test must be before the driving test. Theory date not changed.");return}vmsg("");p.ttv=this.value;p.tt=fmtD(this.value,false);save();tstat(p)};
 var rar=false;$("#rst").onclick=function(){var b=this;if(!rar){rar=true;b.textContent="Tap again to clear both test dates";setTimeout(function(){rar=false;b.textContent="Reset Test Dates"},4000);return}rar=false;p.ttv=p.tt=p.tdv=p.td="";$("#tc").value="";$("#dc").value="";save();tstat(p);b.textContent="Test dates cleared";setTimeout(function(){b.textContent="Reset Test Dates"},2000)};
 $("#dc").onchange=function(){if(vbad(p.ttv,this.value)){this.value=p.tdv||"";vmsg("The driving test must be after the theory test. Driving date not changed.");return}vmsg("");p.tdv=this.value;p.td=fmtD(this.value,true);save();tstat(p)};
